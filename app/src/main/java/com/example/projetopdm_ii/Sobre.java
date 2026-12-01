@@ -60,7 +60,6 @@ public class Sobre extends AppCompatActivity {
                 }
                 if (menuItem.getItemId() == R.id.idsobre){
                     drawerLayout.close();
-                    startActivity(new Intent(Sobre.this, Tela03.class));
                     return true;
                 }
 

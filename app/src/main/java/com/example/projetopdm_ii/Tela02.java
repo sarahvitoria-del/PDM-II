@@ -1,5 +1,6 @@
 package com.example.projetopdm_ii;
 
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
@@ -12,17 +13,25 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
 
 public class Tela02 extends AppCompatActivity implements MediaPlayer.OnCompletionListener, SeekBar.OnSeekBarChangeListener, Runnable, View.OnClickListener{
     private Toolbar toolbar;
+    private ActionBarDrawerToggle toggle;
+    private DrawerLayout drawerLayout;
+
     private MediaPlayer mediaPlayer; //objeto que reproduzir uma musica
     private SeekBar seekbar;
     private Handler handler;
@@ -31,6 +40,7 @@ public class Tela02 extends AppCompatActivity implements MediaPlayer.OnCompletio
     private CardView card1,card2,card3,card4,card5;
     private TextView textoMusicaSelecionada, textoMusicaTocando, placarTempoAtual, placarTempoRestante;
     private ImageView imgPreview, imgNext;
+    private NavigationView navigationView;
     //___________________________________________________________________________________________________________________________
 
     @Override
@@ -53,6 +63,40 @@ public class Tela02 extends AppCompatActivity implements MediaPlayer.OnCompletio
         seekbar = findViewById(R.id.seekBar);  ///findViewById mapeamento
         seekbar.setOnSeekBarChangeListener(this);
         handler = new Handler(); ///fazendo um paralelo
+        toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.open, R.string.close);
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+        navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+
+                if (menuItem.getItemId() == R.id.idhome){
+                    drawerLayout.close();
+                    startActivity(new Intent(Tela02.this, TelaHome.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idTela02){
+                    drawerLayout.close();
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idtela03){
+                    drawerLayout.close();
+                    startActivity(new Intent(Tela02.this, Tela03.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idquiz){
+                    drawerLayout.close();
+                    startActivity(new Intent(Tela02.this, Quiz.class));
+                    return true;
+                }
+                if (menuItem.getItemId() == R.id.idsobre){
+                    drawerLayout.close();
+                    startActivity(new Intent(Tela02.this, Tela03.class));
+                    return true;
+                }
+                return false;
+            }
+        });
 
         musica = R.raw.forrodofarol_quincasmoreira;
 
